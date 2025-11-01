@@ -45,6 +45,7 @@ fl pi(UI32 n, UI32 nThreads)
         rng_seed(&data->rng, base_seed + 0x9E3779B97F4A7C15ULL * (uint64_t)i);
         montecarloPi((void *)data);
         result += data->result;
+        free(data);
     }
     return 4.0 * ((fl) result)/n;
 }
